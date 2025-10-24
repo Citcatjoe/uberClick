@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UberClick - Auto Clicker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖱️ UberClick</h1>
+            <p>Auto-clicker simple et efficace</p>
+            <div class="demo-warning">
+                ⚠️ VERSION DÉMO - Cette version simule les clics sans interaction système réelle
+            </div>
+        </header>
+
+        <main>
+            <!-- Section Position -->
+            <section class="config-section">
+                <h3>📍 Position du clic</h3>
+                <div class="position-controls">
+                    <div class="input-group">
+                        <label for="posX">X:</label>
+                        <input type="number" id="posX" value="100" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="posY">Y:</label>
+                        <input type="number" id="posY" value="100" min="0">
+                    </div>
+                    <button id="getPositionBtn" class="secondary-btn">
+                        📍 Capturer position
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Timing -->
+            <section class="config-section">
+                <h3>⏱️ Configuration du timing</h3>
+                <div class="timing-controls">
+                    <div class="input-group">
+                        <label for="interval">Intervalle (ms):</label>
+                        <input type="number" id="interval" value="1000" min="50" step="50">
+                        <span class="helper-text">Minimum: 50ms</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="repeatCount">Répétitions:</label>
+                        <input type="number" id="repeatCount" value="0" min="0">
+                        <span class="helper-text">0 = infini</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Type de clic -->
+            <section class="config-section">
+                <h3>🖱️ Type de clic</h3>
+                <div class="click-type-controls">
+                    <label class="radio-label">
+                        <input type="radio" name="clickType" value="left" checked>
+                        <span>Clic gauche</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="clickType" value="right">
+                        <span>Clic droit</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="clickType" value="double">
+                        <span>Double clic</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Section Contrôles -->
+            <section class="control-section">
+                <div class="main-controls">
+                    <button id="startBtn" class="primary-btn">
+                        ▶️ Démarrer
+                    </button>
+                    <button id="stopBtn" class="danger-btn" disabled>
+                        ⏹️ Arrêter
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Status -->
+            <section class="status-section">
+                <div class="status-display">
+                    <div class="status-item">
+                        <span class="status-label">Statut:</span>
+                        <span id="status" class="status-value">Arrêté</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Clics effectués:</span>
+                        <span id="clickCount" class="status-value">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Presets -->
+            <section class="config-section">
+                <h3>💾 Presets</h3>
+                <div class="preset-controls">
+                    <select id="presetSelect">
+                        <option value="">Sélectionner un preset...</option>
+                    </select>
+                    <div class="preset-buttons">
+                        <button id="savePresetBtn" class="secondary-btn">💾 Sauvegarder</button>
+                        <button id="loadPresetBtn" class="secondary-btn">📂 Charger</button>
+                        <button id="deletePresetBtn" class="danger-btn">🗑️ Supprimer</button>
+                    </div>
+                    <input type="text" id="presetName" placeholder="Nom du preset..." maxlength="30">
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="shortcuts-info">
+                <h4>Raccourcis clavier:</h4>
+                <p><kbd>F6</kbd> - Démarrer/Arrêter</p>
+                <p><kbd>Escape</kbd> - Arrêt d'urgence</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
